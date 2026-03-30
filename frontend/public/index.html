@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Tinkerers Boston — Talk Ideas</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>AI Tinkerers Boston</h1>
+    <p class="site-subtitle">Talk Idea Board — submit and vote on talks you want to see</p>
+  </header>
+
+  <main class="container">
+    <section class="submit-section">
+      <h2>Submit a Talk Idea</h2>
+      <form id="idea-form" novalidate>
+        <div class="field-group">
+          <label for="description">Description <span class="required">*</span></label>
+          <textarea
+            id="description"
+            name="description"
+            maxlength="500"
+            required
+            rows="4"
+            placeholder="What should the talk cover?"
+          ></textarea>
+          <div class="field-footer">
+            <span id="description-error" class="error-msg"></span>
+            <span id="desc-count" class="char-count">0/500</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="requesterName">Your Name <span class="required">*</span></label>
+          <input
+            id="requesterName"
+            name="requesterName"
+            type="text"
+            maxlength="100"
+            required
+            placeholder="Who's requesting this talk?"
+          />
+          <span id="requesterName-error" class="error-msg"></span>
+        </div>
+
+        <div class="field-group">
+          <label for="nominatedSpeaker">Nominated Speaker <span class="optional">(optional)</span></label>
+          <input
+            id="nominatedSpeaker"
+            name="nominatedSpeaker"
+            type="text"
+            maxlength="100"
+            placeholder="Suggest someone to give this talk"
+          />
+        </div>
+
+        <div id="form-feedback" class="form-feedback" role="alert"></div>
+
+        <button id="submit-btn" type="submit" class="btn-primary">Submit Idea</button>
+      </form>
+    </section>
+
+    <section class="ideas-section">
+      <h2>Talk Ideas <span id="ideas-count" class="ideas-count"></span></h2>
+      <div id="ideas-list" class="ideas-list" aria-live="polite">
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <span>Loading ideas…</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
